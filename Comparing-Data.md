@@ -24,24 +24,26 @@ Multiple values:
 
 Consequently, we can create the following code in the *StepTestResultRow* class.
 
-	public static IReadOnlyCollection<StepTestResultRow> Convert(IReadOnlyCollection<TestResult> rows)
+```csharp
+public static IReadOnlyCollection<StepTestResultRow> Convert(IReadOnlyCollection<TestResult> rows)
+{
+	var results = rows.Select(row => new StepTestResultRow
 	{
-		var results = rows.Select(row => new StepTestResultRow
-		{
-			IsFixed = Converter.Instance.ToValue<Boolean>(row.IsFixed),
+		IsFixed = Converter.Instance.ToValue<Boolean>(row.IsFixed),
 
-			MinimumQuantity = Converter.Instance.ToValue<Int32>(row.MinimumQuantity),
-			MaximumQuantity = Converter.Instance.ToValue<Int32>(row.MaximumQuantity),
+		MinimumQuantity = Converter.Instance.ToValue<Int32>(row.MinimumQuantity),
+		MaximumQuantity = Converter.Instance.ToValue<Int32>(row.MaximumQuantity),
 
-			StartDate = Converter.Instance.ToValue<Int32>(row.StartDate),
-			FinishDate = Converter.Instance.ToValue<Int32>(row.FinishDate),
+		StartDate = Converter.Instance.ToValue<Int32>(row.StartDate),
+		FinishDate = Converter.Instance.ToValue<Int32>(row.FinishDate),
 
-			Key = row.Key ?? String.Empty,
-			Description = row.Description ?? String.Empty
-		}).ToList();
+		Key = row.Key ?? String.Empty,
+		Description = row.Description ?? String.Empty
+	}).ToList();
 
-		return results;
-	}
+	return results;
+}
+```
 
 The method is declared as *static* as it needs to parse a collection of the type 
 
@@ -50,16 +52,18 @@ The conversion methods take into account the need to handle commas in numbers, �
 Then we need to be able to compare it.
 To do this, we need to implement the *IEquatable* interface.
 
-	public sealed class StepTestResultRow : StepRow<StepTestResultRow>, IEquatable<StepTestResultRow>
+```csharp
+public sealed class StepTestResultRow : StepRow<StepTestResultRow>, IEquatable<StepTestResultRow>
+{
+	...
+	public bool Equals(StepTestResultRow other)
 	{
-		...
-		public bool Equals(StepTestResultRow other)
-		{
-			var isEqual = HelperEquals(other);
-			return isEqual;
-		}
-		... 
+		var isEqual = HelperEquals(other);
+		return isEqual;
 	}
+	... 
+}
+```
 
 The helper method uses reflection to work out what fields to compare and also takes into account what fields were actually used in the SpecFlow.
 In this case, if we only had a table with the two date fields, it would only check for equality with those, not all of the fields for the class.
@@ -68,18 +72,20 @@ In this case, if we only had a table with the two date fields, it would only che
 
 In our step definition code, where we wish to perform the actual check, all we have to do is make this call:
 
-	[Then(@"we have these test results:")]
-	public void Then_WeHaveTheseTestResults(IReadOnlyCollection<StepTestResultRow> expectedRows)
-	{
-		SetCurrentCulture();
+```csharp
+[Then(@"we have these test results:")]
+public void Then_WeHaveTheseTestResults(IReadOnlyCollection<StepTestResultRow> expectedRows)
+{
+	SetCurrentCulture();
 
-		// compare with data from the system
-		var testData = …<get data from the system>;
-		var actualRows = StepTestResultRow.Convert(testData);
+	// compare with data from the system
+	var testData = …<get data from the system>;
+	var actualRows = StepTestResultRow.Convert(testData);
 
-		// call the comparator to compare our two sets
-		expectedRows.CompareTo(actualRows);
-	}
+	// call the comparator to compare our two sets
+	expectedRows.CompareTo(actualRows);
+}
+```
 
 If the data does not match then the comparator will throw an exception passing the two collections back as a string representation of a table, in a similar fashion to what we have come to expect from SpecFlow.
 
