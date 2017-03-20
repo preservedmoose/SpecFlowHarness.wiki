@@ -79,18 +79,24 @@ For an Enum of *Colour* we might have...
 The library support objects of any class and defers the parsing logic to the class, as it will be an implementation specific to that particular class.
 To handle this, there are two interfaces, of which one is expected to be implemented.
 
-	public interface IConvertibleFromString<TP> where TP : new()
-	public interface IConvertibleStaticFromString<TP> where TP : new()
+```csharp
+public interface IConvertibleFromString<TP> where TP : new()
+public interface IConvertibleStaticFromString<TP> where TP : new()
+```
 
 This is expected to be a case-sensitive parse of a string to an object of the represented class.
 The first interface, which is the preferred approach, has this method:
 
-	Boolean TryParse(String value);
+```csharp
+Boolean TryParse(String value);
+```
 
 Here, the base class will create an object of the specified type (using the default constructor) and then call this method to parse the value into this object.
 The second interface, which may sometimes be required, has this method:
 
-	Boolean TryParse(String value, out TP result);
+```csharp
+Boolean TryParse(String value, out TP result);
+```
 
 This works slightly differently in that it is used when we expect to return a different object than the one created.
 So, the base class will create an object of the specified type and then call this method on that object, but will expect a different object to be returned.
@@ -98,7 +104,9 @@ This is useful in scenarios where we have predefined static objects that we wish
 
 By implementing one of these interfaces it is possible to define the class in the step row class and have the code automatically parse any string in the table to this given class.
 
-	public YearMonth YearMonthValue { get; private set; }
+```csharp
+public YearMonth YearMonthValue { get; private set; }
+```
 
 This is a similar approach to that used for Enums or Strings, as shown above, and allows us to handle any object (structs or classes) in the same way.
 
