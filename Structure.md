@@ -1,3 +1,5 @@
+The class should be defined in a similar way to the following:
+
 	[Binding]
 	public sealed class StepTestRow : StepRow<StepTestRow>
 	{
