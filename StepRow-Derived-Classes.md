@@ -10,7 +10,9 @@ To be able to do this, it is necessary to implement the `IEquatable` interface a
 
 Normally, when implementing the `IEquatable` interface, it is suggested to also override these methods too:
 
-	public override bool Equals(object obj)
-	public override int GetHashCode()
+```csharp
+public override bool Equals(object obj)
+public override int GetHashCode()
+```
 
 However, the library is written in such a way that these are never used and are therefore unnecessary,
