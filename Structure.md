@@ -1,4 +1,4 @@
-The class should be defined in a similar way to the following:
+The class should be defined using a similar approach to the following:
 
 	[Binding]
 	public sealed class StepTestRow : StepRow<StepTestRow>
