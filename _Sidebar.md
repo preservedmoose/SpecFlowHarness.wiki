@@ -4,6 +4,7 @@
 1. [Rules of Construction](https://github.com/preservedmoose/SpecFlowHarness/wiki/Rules-of-Construction)
 1. [Sentences](https://github.com/preservedmoose/SpecFlowHarness/wiki/Sentences)
 1. [Tables](https://github.com/preservedmoose/SpecFlowHarness/wiki/Tables)
+    * [Structure](https://github.com/preservedmoose/SpecFlowHarness/wiki/Structure)
     * [Comparing Data](https://github.com/preservedmoose/SpecFlowHarness/wiki/Comparing-Data)
 1. [Currently Supported Types](https://github.com/preservedmoose/SpecFlowHarness/wiki/Currently-Supported-Types)
 1. [Other Considerations](https://github.com/preservedmoose/SpecFlowHarness/wiki/Other-Considerations)
