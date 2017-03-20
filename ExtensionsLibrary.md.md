@@ -545,7 +545,7 @@ Below is some example code, mainly taken from the the FunctionalTests test proje
 
 An example of a simple **Given** step is shown below, with annotations providing explanation.
 
-![ss](https://cloud.githubusercontent.com/assets/10927785/24000760/f1699398-0a3a-11e7-971a-ed746f221877.png)
+![ss](https://cloud.githubusercontent.com/assets/26547539/24111211/7fcb55cc-0d74-11e7-9fcd-87214099fa5e.png)
 
 This step does not pass a table, although it often will, but passes some other parameters.
 The CycleType is a class, the YearMonth is a struct and the DateTime is a value type.
@@ -586,7 +586,7 @@ There is also support for lists of these values, including an extra one for list
 
 An example of a simple When step is shown below, with annotations providing explanation.
 
-![ss](https://cloud.githubusercontent.com/assets/10927785/24000761/f17e5634-0a3a-11e7-8dad-15e130ef8957.png)
+![ss](https://cloud.githubusercontent.com/assets/26547539/24111213/823d0dd2-0d74-11e7-9641-f04643a59127.png)
 
 This step shows how to pass the table from SpecFlow and have it translated by the library to our type.
 This will only work if the requested type is an *IReadOnlyCollection* as that is the only currently supported implementation.
@@ -597,7 +597,7 @@ It may be extended to support an *IReadOnlyList* at some time in the future.
 
 An example of a simple **Then** step is shown below, with annotations providing explanation.
 
-![ss](https://cloud.githubusercontent.com/assets/10927785/24000757/f13eddc4-0a3a-11e7-9c49-8c27ed0e90c3.png)
+![ss](https://cloud.githubusercontent.com/assets/26547539/24111217/8424e4da-0d74-11e7-9d86-a1645475e9ba.png)
 
 The `expectedRows` are those shown in the SpecFlow and then we need to query the system to get the actual data (we may have this already if we stored it during the **When** step).
 These will need to be converted to the same type using some custom logic that we will put inside the class.
@@ -606,7 +606,7 @@ If we wish to compare data in the same order then we can use the `OrderedCompare
 
 For the example above, the code in the `StepTestResultRow` class, that performs the conversion from the supplied system data `TestResult` class to the desired `StepTestResultRow` class, looks like this:
 
-![ss](https://cloud.githubusercontent.com/assets/10927785/24000759/f12eceac-0a3a-11e7-9228-6710935db640.png)
+![ss](https://cloud.githubusercontent.com/assets/26547539/24111204/7d5cf584-0d74-11e7-8169-b1c0f161bbad.png)
 
 All of the values from the *TestResult* class are string and, as can be seen, there are inbuilt helper methods in the library to help with converting these to the types that exist in the *StepTestResultRow* class.
 This includes all base types and enums and also extends to any structs or classes that implement the *IConvertibleFromString* interface (*YearMonth* is a struct; *CycleType* is a class).
@@ -619,7 +619,7 @@ It also means that the conversion code can be readily found by developers.
 
 There are some rules around the construction of the classes that are used for passing tables from the SpecFlow to the **Given**/**When**/**Then** steps.
 
-![ss](https://cloud.githubusercontent.com/assets/10927785/24000758/f13f7252-0a3a-11e7-849e-252bae19d069.png)
+![ss](https://cloud.githubusercontent.com/assets/26547539/24111198/7a40d3d4-0d74-11e7-8c50-3d6eb37e2601.png)
 
 Although, in the example above, there are many *String* fields, we would normally expect to use specific types (there is one, the **Count** property), which is why we expose so many string converters in the library (look at the previous diagram).
 As can be seen, strings currently need to be non-null for the comparison logic to work as expected.
