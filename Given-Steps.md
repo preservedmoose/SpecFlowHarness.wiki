@@ -6,33 +6,37 @@ This step does not pass a table, although it often will, but passes some other p
 The CycleType is a class, the YearMonth is a struct and the DateTime is a value type.
 There are transforms created to handle parsing these when provided with the string from SpecFlow.
 
-	[StepArgumentTransformation(@"(.+) cycle")]
-	public CycleType TransformCycleType(string value)
-	{
-		var converter = _container.Resolve<IConverter>();
+```csharp
+[StepArgumentTransformation(@"(.+) cycle")]
+public CycleType TransformCycleType(string value)
+{
+	var converter = _container.Resolve<IConverter>();
 
-		var cycleType = converter.ToObjectStatic<CycleType>(value);
-		return cycleType;
-	}
+	var cycleType = converter.ToObjectStatic<CycleType>(value);
+	return cycleType;
+}
 
-	[StepArgumentTransformation(@"(.+)")]
-	public YearMonth TransformAnyYearMonth(string value)
-	{
-		var converter = _container.Resolve<IConverter>();
+[StepArgumentTransformation(@"(.+)")]
+public YearMonth TransformAnyYearMonth(string value)
+{
+	var converter = _container.Resolve<IConverter>();
 
-		var yearMonth = converter.ToObject<YearMonth>(value);
-		return yearMonth;
-	}
+	var yearMonth = converter.ToObject<YearMonth>(value);
+	return yearMonth;
+}
+```
 
 As can be seen, the cycle type has an extra part and filters off the “ cycle” part of the text.
 The DateTime is parsed by the library as there is a built in override for that.
 
-	[StepArgumentTransformation(@"(.+)")]
-	public DateTime TransformTo_DateTime(String fromValue)
-	{
-		var toValue = _converter.ToValue<DateTime>(fromValue);
-		return toValue;
-	}
+```csharp
+[StepArgumentTransformation(@"(.+)")]
+public DateTime TransformTo_DateTime(String fromValue)
+{
+	var toValue = _converter.ToValue<DateTime>(fromValue);
+	return toValue;
+}
+```
 
 There are also handlers for *Boolean, Int16, Int32, Int64, Single, Double* and *Decimal*.
 There is also support for lists of these values, including an extra one for lists of type *String*.
