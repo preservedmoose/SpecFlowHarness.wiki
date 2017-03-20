@@ -5,6 +5,7 @@ We often pass variables on the sentence that we are using and the library extend
 This means that there are parameters that we should check in the receiving step definition.
 In this scenario, we would have step definition code like the following:
 
+```csharp
 	[When(@"we test (.+?) and (.+?) for time (.+?)")]
 	public void When_WeTestCycleAndYearMonthAndTime(CycleType cycleType, YearMonth yearMonth, DateTime dateTime)
 	{
@@ -14,6 +15,7 @@ In this scenario, we would have step definition code like the following:
 		yearMonth.Should().NotBeNull("The Year Month was not found!");
 		dateTime.Should().NotBe(DateTime.MinValue, "The DateTime was not set!");
 	}
+```
 
 Using fluent assertions, we can validate the data passed in to catch errors early to make sure that they are valid before we start calling code.
 
@@ -21,6 +23,7 @@ In the case of the *YearMonth* parameter, the SpecFlow code has no way of knowin
 We can use the library to help us here and also the core SpecFlow functionality.
 The feature can be extended in the Transforms.cs file, as follows:
 
+```csharp
 	[StepArgumentTransformation(@"(.+)")]
 	public YearMonth TransformAnyYearMonth(string value)
 	{
@@ -29,6 +32,7 @@ The feature can be extended in the Transforms.cs file, as follows:
 		var yearMonth = converter.ToObject<YearMonth>(value);
 		return yearMonth;
 	}
+```
 
 The ability to have SpecFlow handle these types is built in, but we can use the the library to handle the actual parsing of the data, so that it is consistent with how we parse tables, for example.
 
@@ -37,7 +41,9 @@ For the *YearMonth* example, it worked because it implemented the *IConvertibleF
 However, there are implementations for all types supported by the library by use of the Converter class.
 E.g.
 
+```csharp
 	[When(@"we have these integers: (.+)")]
 	public void When_WeHaveTheseStrings(IReadOnlyCollection<int> values)
+```
 
 We do not need to do anything here as the code for this conversion is already implemented and we will receive the list with data parsed as we would expect.
