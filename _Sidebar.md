@@ -1,6 +1,6 @@
 1. [Overview](https://github.com/preservedmoose/SpecFlowHarness/wiki/Overview)
 1. [Types](https://github.com/preservedmoose/SpecFlowHarness/wiki/Types)
-1. [Column Names](https://github.com/preservedmoose/SpecFlowHarness/wiki/Column Names)
+1. [Column Names](https://github.com/preservedmoose/SpecFlowHarness/wiki/ColumnNames)
 1. [Rules of Construction](https://github.com/preservedmoose/SpecFlowHarness/wiki/Getting-Started)
 1. [Sentences](https://github.com/preservedmoose/SpecFlowHarness/wiki/Getting-Started)
 1. [Tables](https://github.com/preservedmoose/SpecFlowHarness/wiki/Available-Metrics)
