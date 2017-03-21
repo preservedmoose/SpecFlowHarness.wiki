@@ -3,7 +3,7 @@ If the system needs to create one thing before creating another, then the featur
 
 ### Background: Prepare the Scenario (for all scenarios)
 
-The Background section is a Given step that is executed for all Scenarios in a feature file.
+The Background section is a series of **Given** steps that are executed for all Scenarios in a feature file.
 
 This is useful when you have many scenarios that will require the same setup or object creation.
 
