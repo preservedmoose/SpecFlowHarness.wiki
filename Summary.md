@@ -1,9 +1,7 @@
 These are the key settings that we should set for a *StepRow* derived class:
 
 1. The
-````csharp
-[Binding]
-````
+````csharp [Binding] ````
  <span style="color:blue">[Binding]</span>`` attribute is essential for SpecFlow to know that this class can be used for tables.
 2. It is necessary to derive from the `StepRow` base class and also to pass the class name to it.
 This is the core class for the library and it is necessary to pass the class, as a generic, because much of the code works using reflection and it needs to understand what the type is in order to parse the table data into it in a strongly typed manner.
