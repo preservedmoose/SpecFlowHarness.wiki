@@ -1,7 +1,7 @@
 A feature file should always follow the same flow as the system.
 If the system needs to create one thing before creating another, then the feature file should do the same.
 
-**Background:** *Prepare the Scenario (for all scenarios)*
+## **Background:** *Prepare the Scenario (for all scenarios)*
 
 The Background section is a Given step that is executed for all Scenarios in a feature file.
 This is useful when you have many scenarios that will require the same setup or object creation.
