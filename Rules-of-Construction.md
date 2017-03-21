@@ -1,12 +1,12 @@
 A feature file should always follow the same flow as the system.
 If the system needs to create one thing before creating another, then the feature file should do the same.
 
-### **Background:** *Prepare the Scenario (for all scenarios)*
+### Background: Prepare the Scenario (for all scenarios)
 
 The Background section is a Given step that is executed for all Scenarios in a feature file.
 This is useful when you have many scenarios that will require the same setup or object creation.
 
-**Given:** *Prepare the Scenario*
+### Given: Prepare the Scenario
 
 The **Given** section denotes the set up for the test.
 
@@ -18,7 +18,7 @@ The simulator should be a simple mapper from the step to the database, without b
 
 Where possible (and relevant), always use a direct construction of the data necessary.
 
-**When:** *Test the System*
+### When: Test the System
 
 The **When** section is where you actually perform the test.
 
@@ -30,7 +30,7 @@ E.g. for a web site, it would call the controller or the exposed API.
 In circumstances where this is not possible the system could call the service or class that would be used.
 Always use the code that is actually used by the system (e.g. a Controller or API call).
 
-**Then:** *Compare the results*
+### Then: Compare the results
 
 The **Then** section is where the results of the system output are tested.
 
