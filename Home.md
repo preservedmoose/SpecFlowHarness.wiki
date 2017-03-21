@@ -10,3 +10,4 @@ As to richer files, things like the use of separators in numbers "1,234,567" ins
 
 There is also support for common functionality built in to the tool, which should reduce code conversion logic and keep a consistent approach to handling string to type conversions throughout a SpecFlow project.
 
+For a full list of features, please consult the documentation.
