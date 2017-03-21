@@ -40,7 +40,12 @@ Just be careful that the Controller does not perform an action on the data, as t
 
 ### Step Names
 
-Creating names for these steps is not easy, but we should try and indicate how they do what they do.
+Creating names for these steps is not easy, but we should try and indicate how they implement their actions.
 Something like “we create these measurements” indicates that we are performing an action as part of the step.
 
 For many of these steps, they will be followed with a table; putting a colon at the end of the string is a simple and clear way to indicate this.
+
+    When we create these measurements:
+    |....
+
+
