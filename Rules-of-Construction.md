@@ -9,7 +9,7 @@ This is useful when you have many scenarios that will require the same setup or 
 
 ### Given: Prepare the Scenario
 
-The **Given** section denotes the set up for the test.
+The **Given** section denotes the setup for the test.
 
 This includes everything that is a preparation for the test but is not part of the test itself.
 
