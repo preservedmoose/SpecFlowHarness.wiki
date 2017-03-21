@@ -1,6 +1,6 @@
 We often pass variables on the sentence that we are using and the library extends help in this regard.
 
-	And we test Timely cycle and 2015-07 period for time 2015-07-06 14:10
+> And we test Timely cycle and 2015-07 period for time 2015-07-06 14:10
 
 This means that there are parameters that we should check in the receiving step definition.
 In this scenario, we would have step definition code like the following:
