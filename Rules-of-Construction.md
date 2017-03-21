@@ -4,6 +4,7 @@ If the system needs to create one thing before creating another, then the featur
 ### Background: Prepare the Scenario (for all scenarios)
 
 The Background section is a Given step that is executed for all Scenarios in a feature file.
+
 This is useful when you have many scenarios that will require the same setup or object creation.
 
 ### Given: Prepare the Scenario
@@ -11,6 +12,7 @@ This is useful when you have many scenarios that will require the same setup or 
 The **Given** section denotes the set up for the test.
 
 This includes everything that is a preparation for the test but is not part of the test itself.
+
 A **Given** step should never use business rules.
 It is understood that whatever is set up in this region already exists in the system and was validated by the correct test.
 To do so, it should use a simulator to input data in the database.
