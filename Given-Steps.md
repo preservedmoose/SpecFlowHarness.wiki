@@ -33,6 +33,8 @@ The DateTime is parsed by the library as there is a built in override for that.
 [StepArgumentTransformation(@"(.+)")]
 public DateTime TransformTo_DateTime(String fromValue)
 {
+	var converter = _container.Resolve<IConverter>();
+
 	var toValue = _converter.ToValue<DateTime>(fromValue);
 	return toValue;
 }
