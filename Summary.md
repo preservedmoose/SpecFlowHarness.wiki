@@ -12,3 +12,5 @@ Any conversions should check and set the strings to `string.Empty`.
 Therefore the strings will never be null and the comparison logic will work as expected.
 6. To use the class in a **Then** step, it will be necessary to implement the `IEquatable` interface.
 The `Equals` method can just call the helper method to do the work using reflection.
+
+Have fun!
