@@ -15,4 +15,4 @@ public override bool Equals(object obj)
 public override int GetHashCode()
 ```
 
-However, the library is written in such a way that these are never used and are therefore unnecessary,
+However, the library is written in such a way that these are *never* used and this is therefore unnecessary.
