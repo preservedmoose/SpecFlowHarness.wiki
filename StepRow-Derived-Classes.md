@@ -10,6 +10,8 @@ Consequently, we have exposed many string converters in the library (as can be s
 In this example, the class is used in a **Then** step, which is why it implements the `Convert` method, and needs to be able to perform a comparison of two sets.
 To be able to do this, it is necessary to implement the `IEquatable` interface and the `Equals` method; the compiler will not allow the class to be used for this purpose without it (the `CompareTo` extension method will not be callable).
 
+## Overkill:
+
 Normally, when implementing the `IEquatable` interface, it is suggested to also override these methods too:
 
 ```csharp
