@@ -4,6 +4,7 @@ There are some rules around the construction of the classes that are used for pa
 
 Although, in the example shown in the **Then Steps** documentation, there are many *String* fields but only one *Int32* field (the *Count* property), we would normally expect to use lots of specific types.
 Consequently, we have exposed many string converters in the library (as can be seen on the diagram above).
+
 *Remember that strings currently need to be non-null for the comparison logic to work as expected.*
 
 In this example, the class is used in a **Then** step, which is why it implements the `Convert` method, and needs to be able to perform a comparison of two sets.
