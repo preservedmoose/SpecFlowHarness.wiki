@@ -3,7 +3,7 @@ An example of a simple **Given** step is shown below, with annotations providing
 ![ss](https://cloud.githubusercontent.com/assets/26547539/24111211/7fcb55cc-0d74-11e7-9fcd-87214099fa5e.png)
 
 In this example, the step does not pass a table (although it often will) but passes some other parameters.
-The CycleType is a class, the YearMonth is a struct and the DateTime is a value type.
+The **CycleType** is a *class*, the **YearMonth** is a *struct* and the **DateTime** is a *value* type.
 There are transforms created to handle parsing these when provided with the string from SpecFlow.
 
 ```csharp
