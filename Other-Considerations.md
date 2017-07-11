@@ -2,7 +2,7 @@
 
 The library supports limited validation on values.
 This allows us to add errors to the ParseErrors list and pull all errors together at the end where we collate them together.
-These methods check that the value was set (not equal to 0 or DateTime.MinValue).
+These methods check that the value was set (not equal to 0, DateTime.MinValue or string.Empty).
 
 * **Validate_Int32**(Int32 value, Expression<Func<TSR, Int32>> expression);
 * **Validate_Int64**(Int64 value, Expression<Func<TSR, Int64>> expression);
