@@ -27,15 +27,17 @@ Consequently, we can create the following code in the *StepTestResultRow* class.
 ```csharp
 public static IReadOnlyCollection<StepTestResultRow> Convert(IReadOnlyCollection<TestResult> rows)
 {
+	var converter = Converter.Instance;
+
 	var results = rows.Select(row => new StepTestResultRow
 	{
-		IsFixed = Converter.Instance.ToValue<Boolean>(row.IsFixed),
+		IsFixed = converter.ToValue<Boolean>(row.IsFixed),
 
-		MinimumQuantity = Converter.Instance.ToValue<Int32>(row.MinimumQuantity),
-		MaximumQuantity = Converter.Instance.ToValue<Int32>(row.MaximumQuantity),
+		MinimumQuantity = converter.ToValue<Int32>(row.MinimumQuantity),
+		MaximumQuantity = converter.ToValue<Int32>(row.MaximumQuantity),
 
-		StartDate = Converter.Instance.ToValue<Int32>(row.StartDate),
-		FinishDate = Converter.Instance.ToValue<Int32>(row.FinishDate),
+		StartDate = converter.ToValue<DateTime>(row.StartDate),
+		FinishDate = converter.ToValue<DateTime>(row.FinishDate),
 
 		Key = row.Key ?? String.Empty,
 		Description = row.Description ?? String.Empty
