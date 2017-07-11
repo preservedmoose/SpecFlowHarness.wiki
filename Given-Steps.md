@@ -26,8 +26,8 @@ public YearMonth TransformAnyYearMonth(string value)
 }
 ```
 
-As can be seen, the cycle type has an extra part and filters off the “ cycle” part of the text.
-The DateTime is parsed by the library as there is a built in override for that.
+As can be seen, the *CycleType* has an extra part and filters off the *“ cycle”* part of the text.
+The *DateTime* is parsed by the library as there is a built in override for that.
 
 ```csharp
 [StepArgumentTransformation(@"(.+)")]
