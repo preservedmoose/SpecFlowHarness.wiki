@@ -38,7 +38,7 @@ Where
 3. These will parse any **Object** (*struct* or *class*) that implements the *IConvertibleFromString* interface.
 4. These will also parse any **Object** that requires a static implementation.
 
-The converters will accept *null* or *empty string* and try to return a default value.
+Helpfully, the converters will accept *null* or *empty string* and try to return a default value.
 
 For **DateTime** types, there is an additional method that allows for custom formats, but the default should work in most cases.
 
