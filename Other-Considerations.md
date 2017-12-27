@@ -7,12 +7,6 @@ These methods check that the value was set (not equal to 0, DateTime.MinValue or
 * **ValidateValue**<TValue>(TValue value, Expression<Func<TStepRow, TValue>> expression);
 * **ValidateEnum**<TEnum>(TEnum value, Expression<Func<TStepRow, TEnum>> expression);
 
-* **Validate_Int32**(Int32 value, Expression<Func<TSR, Int32>> expression);
-* **Validate_Int64**(Int64 value, Expression<Func<TSR, Int64>> expression);
-* **Validate_Decimal**(Decimal value, Expression<Func<TSR, Decimal>> expression);
-* **Validate_DateTime**(DateTime value, Expression<Func<TSR, DateTime>> expression);
-* **Validate_String**(String value, Expression<Func<TSR, String>> expression);
-
 ### <a name='Conversion'></a>Conversion
 
 When performing conversions in our Convert methods, we will need to take other objects and translate them to object of our class.
